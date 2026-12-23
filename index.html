@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHINA CHASE GIRLS & BOYS wears</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff7fb;color:#222}
+nav{background:#111;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;position:sticky;top:0;z-index:99}
+nav b{letter-spacing:2px}
+.hero{text-align:center;padding:55px 20px;background:linear-gradient(135deg,#ff8fc7,#7ec8ff);color:#fff}
+.hero h1{font-size:42px;letter-spacing:3px}
+.hero p{margin-top:10px;font-size:18px}
+.filters{text-align:center;padding:22px 10px}
+button{background:#111;color:#fff;border:0;padding:11px 18px;border-radius:25px;cursor:pointer;margin:4px;font-weight:bold}
+button:hover{background:#ff4fa3}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;max-width:1250px;margin:auto;padding:0 5% 40px}
+.card{background:#fff;border-radius:18px;overflow:hidden;text-align:center;padding-bottom:16px;box-shadow:0 5px 18px rgba(0,0,0,.12)}
+.card img{width:100%;height:340px;object-fit:cover;cursor:pointer}
+.card h3{margin:14px 8px 4px}
+.size{color:#666;font-size:14px}
+.price{font-size:21px;font-weight:bold;margin:8px;color:#e91e63}
+input{padding:8px;border-radius:8px;margin:4px;border:1px solid #ccc;width:85%}
+.cart{background:#fff;max-width:700px;margin:0 auto 90px;padding:22px;border-radius:18px;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.1)}
+footer{background:#111;color:#fff;text-align:center;padding:25px}
+.wa{position:fixed;bottom:20px;right:20px;background:#25D366;color:#fff;padding:15px 22px;border-radius:50px;text-decoration:none;font-weight:bold;z-index:999;box-shadow:0 5px 15px rgba(0,0,0,.3)}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:1000;align-items:center;justify-content:center;flex-direction:column}
+.modal img{max-width:94%;max-height:84%;border-radius:14px}
+.modal span{color:#fff;font-size:38px;position:absolute;top:15px;right:28px;cursor:pointer}
+.modal p{color:#fff;margin-top:12px;text-align:center;padding:0 15px}
+</style>
+</head>
+<body>
+
+<nav><b>CHINA CHASE</b><span>Cart: <span id="count">0</span></span></nav>
+
+<section class="hero">
+<h1>CHINA CHASE</h1>
+<p>GIRLS & BOYS wears</p>
+<p>Premium Kids Collection</p>
+</section>
+
+<div class="filters">
+<button onclick="show('all')">All</button>
+<button onclick="show('boys')">Boys</button>
+<button onclick="show('girls')">Girls</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="cart">
+<h2>Your Cart</h2><br>
+<div id="items">Cart khali hai</div>
+<h3 id="total" style="margin:14px"></h3>
+<button onclick="order()">Order on WhatsApp</button>
+</div>
+
+<footer>CHINA CHASE GIRLS & BOYS wears © 2026<br>Cash on Delivery Available</footer>
+
+<a class="wa" target="_blank" href="https://wa.me/923700961303?text=Assalamualaikum,%20mujhe%20CHINA%20CHASE%20se%20order%20karna%20hai">WhatsApp Order</a>
+
+<div class="modal" id="modal" onclick="this.style.display='none'">
+<span>&times;</span><img id="bigImg"><p id="bigText"></p>
+</div>
+
+<script>
+const products=[
+["Boys Denim Satan Suit - Polo","boys",3300,1,"5 to 10 Year"],
+["Boys Denim Satan Suit - Adidas","boys",3300,2,"5 to 10 Year"],
+["Boys China Scuba Trouser","boys",2150,3,"Size 24 / 34"],
+["Girls Kitty Cargo Denim Pant","girls",1350,4,"2 to 3 Year"],
+["Girls Hello Kitty Denim Pant","girls",1350,5,"2 to 3 Year"],
+["Boys Kids Cargo Pant","boys",1900,6,"4 to 13 Year"],
+["Girls Cargo Jeans - Hearts","girls",1750,7,"4 to 12 Year"],
+["Girls Cargo Jeans - Flower","girls",1750,8,"4 to 12 Year"],
+["Boys Kids Cargo Denim Pant","boys",1850,9,"4 to 13 Year"],
+["Girls Butterfly Heart Cargo Jeans","girls",1350,10,"2 to 3 Year"],
+["Girls Butterfly Cargo Jeans","girls",1350,11,"2 to 3 Year"]
+];
+
+let cart=[],totalPrice=0;
+
+function show(cat){
+document.getElementById("grid").innerHTML=
+products.filter(p=>cat=="all"||p[1]==cat).map(p=>`
+<div class="card">
+<img src="${p[3]}.jpg" onclick="openPic(${p[3]},'${p[0]} - Rs. ${p[2]} - ${p[4]}')">
+<h3>${p[0]}</h3>
+<div class="size">Size: ${p[4]}</div>
+<div class="price">Rs. ${p[2].toLocaleString()}</div>
+<input id="age${p[3]}" placeholder="Age / Size likhen">
+<input id="color${p[3]}" placeholder="Color likhen"><br>
+<button onclick="add('${p[0]}',${p[2]},${p[3]})">Add to Cart</button>
+</div>`).join("");
+}
+
+function openPic(id,text){
+document.getElementById("modal").style.display="flex";
+document.getElementById("bigImg").src=id+".jpg";
+document.getElementById("bigText").innerText=text;
+}
+
+function add(name,price,id){
+let age=document.getElementById("age"+id).value||"Size confirm karna hai";
+let color=document.getElementById("color"+id).value||"Color confirm karna hai";
+cart.push(name+" | Age/Size: "+age+" | Color: "+color+" | Rs. "+price);
+totalPrice+=price;
+document.getElementById("count").innerText=cart.length;
+document.getElementById("items").innerHTML=cart.join("<br><br>");
+document.getElementById("total").innerText="Total: Rs. "+totalPrice.toLocaleString();
+}
+
+function order(){
+let msg=cart.length?
+"Assalamualaikum, mujhe CHINA CHASE se order karna hai:\n"+cart.join("\n")+"\nTotal: Rs. "+totalPrice:
+"Assalamualaikum, mujhe CHINA CHASE se order karna hai";
+window.open("https://wa.me/923700961303?text="+encodeURIComponent(msg));
+}
+
+show("all");
+</script>
+</body>
+</html>
